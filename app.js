@@ -168,7 +168,7 @@ setExpertise(0);
 
 /* Liquid distortion (desktop hover) */
 (function(){
-  if(reduced || window.matchMedia("(max-width: 768px)").matches) return;
+  if(window.matchMedia("(max-width: 768px)").matches && !document.getElementById("hero-liquid")) return;
   var turb=document.getElementById("liquid-turb");
   var disp=document.getElementById("liquid-disp");
   var scale=1, freq=0.009, targetScale=1, targetFreq=0.009, running=false;
@@ -201,13 +201,21 @@ setExpertise(0);
     hero.addEventListener("mouseleave",function(){ hovering=false; art.style.scale="1"; });
     hero.addEventListener("pointerdown",function(){ hovering=true; art.style.scale="1.025"; });
     hero.addEventListener("pointerup",function(){ hovering=false; art.style.scale="1"; });
+    var heroVisible=true, frame=0;
+    if("IntersectionObserver" in window){
+      new IntersectionObserver(function(es){ heroVisible=es[0].isIntersecting; },{threshold:0.05}).observe(hero);
+    }
     (function loopH(t){
+      requestAnimationFrame(loopH);
+      if(!heroVisible) return;
+      frame++;
       var idle=5+3.5*Math.sin((t||0)/1300);
       var tS=hovering?46:idle, tF=hovering?0.03:0.012;
-      sH+=(tS-sH)*0.07; fH+=(tF-fH)*0.07;
-      dispH.setAttribute("scale", sH.toFixed(2));
-      turbH.setAttribute("baseFrequency", fH.toFixed(4));
-      requestAnimationFrame(loopH);
+      sH+=(tS-sH)*0.09; fH+=(tF-fH)*0.09;
+      if(frame%2===0 || hovering){
+        dispH.setAttribute("scale", sH.toFixed(2));
+        turbH.setAttribute("baseFrequency", fH.toFixed(4));
+      }
     })(0);
   }
 })();
@@ -266,7 +274,6 @@ setExpertise(0);
 (function(){
   var hero=document.querySelector('.hero'); var port=document.querySelector('.hero-portrait');
   if(!hero||!port) return;
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var tx=0,ty=0,cx=0,cy=0,ready=false;
   setTimeout(function(){ ready=true; port.style.animation='none'; },1700);
   hero.addEventListener('pointermove',function(e){
