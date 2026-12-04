@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://amimulahasunanas.github.io/portfolio-v2/sitemap.xml
