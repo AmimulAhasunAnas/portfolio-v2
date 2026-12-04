@@ -190,7 +190,26 @@ setExpertise(0);
   }
   document.querySelectorAll("[data-liquid]").forEach(function(el){ bind(el, parseInt(el.getAttribute("data-liquid"),10)); });
   var hero=document.getElementById("hero-liquid");
-  if(hero) bind(hero, 30);
+  if(hero){
+    var art=hero.querySelector("img")||hero;
+    var turbH=document.getElementById("liquid-turb-hero");
+    var dispH=document.getElementById("liquid-disp-hero");
+    art.style.filter="url(#liquid-filter-hero)";
+    art.style.transition="scale .45s cubic-bezier(.22,1,.36,1)";
+    var hovering=false, sH=5, fH=0.012;
+    hero.addEventListener("mouseenter",function(){ hovering=true; art.style.scale="1.025"; });
+    hero.addEventListener("mouseleave",function(){ hovering=false; art.style.scale="1"; });
+    hero.addEventListener("pointerdown",function(){ hovering=true; art.style.scale="1.025"; });
+    hero.addEventListener("pointerup",function(){ hovering=false; art.style.scale="1"; });
+    (function loopH(t){
+      var idle=5+3.5*Math.sin((t||0)/1300);
+      var tS=hovering?46:idle, tF=hovering?0.03:0.012;
+      sH+=(tS-sH)*0.07; fH+=(tF-fH)*0.07;
+      dispH.setAttribute("scale", sH.toFixed(2));
+      turbH.setAttribute("baseFrequency", fH.toFixed(4));
+      requestAnimationFrame(loopH);
+    })(0);
+  }
 })();
 
 /* Nav: burger + smooth anchors */
