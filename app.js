@@ -153,7 +153,7 @@ function startHero(){
 /* Expertise switcher */
 var EXPERTISE=[
   {text:"Splunk deployed across a hundred servers and counting — architecture, log onboarding, SPL detection content and Dashboard Studio visibility for the teams who run the network.", footer:"Splunk · Dashboard Studio · SPL", skill:"SIEM", level:95},
-  {text:"QRadar and CP4S rebuilt stronger for banks — hardware sizing, log source integration, custom parsing rules and offense tuning that cut false positives by forty percent.", footer:"IBM QRadar · CP4S · QNI", skill:"SIEM", level:95},
+  {text:"QRadar and QRadar rebuilt stronger for banks — hardware sizing, log source integration, custom parsing rules and offense tuning that cut false positives by forty percent.", footer:"IBM QRadar · CP4S · QNI", skill:"SIEM", level:95},
   {text:"SOAR playbooks that turn a confirmed alert into a contained incident in minutes, with UEBA watching the behavior patterns rules alone can't see.", footer:"SOAR · UEBA · Threat Hunting", skill:"Threat Hunting", level:86}
 ];
 function setExpertise(i){
