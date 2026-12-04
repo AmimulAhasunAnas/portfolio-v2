@@ -268,7 +268,7 @@ setExpertise(0);
   if(!hero||!port) return;
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var tx=0,ty=0,cx=0,cy=0,ready=false;
-  setTimeout(function(){ ready=true; },1700);
+  setTimeout(function(){ ready=true; port.style.animation='none'; },1700);
   hero.addEventListener('pointermove',function(e){
     var r=hero.getBoundingClientRect();
     tx=((e.clientX-r.left)/r.width-0.5)*-16;
