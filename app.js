@@ -121,6 +121,17 @@ function startHero(){
     }
   }
   requestAnimationFrame(tick);
+  if('PerformanceObserver' in window){
+    var longs=0;
+    try{
+      var po=new PerformanceObserver(function(list){
+        list.getEntries().forEach(function(e){ if(e.duration>80) longs++; });
+        if(longs>=3){ document.body.classList.add('lite'); window.__liteMode=true; po.disconnect(); }
+      });
+      po.observe({entryTypes:['longtask']});
+      setTimeout(function(){ po.disconnect(); },8000);
+    }catch(e){}
+  }
 })();
 
 /* In-view reveals */
@@ -207,7 +218,7 @@ setExpertise(0);
     }
     (function loopH(t){
       requestAnimationFrame(loopH);
-      if(!heroVisible) return;
+      if(!heroVisible || window.__liteMode) return;
       frame++;
       var idle=5+3.5*Math.sin((t||0)/1300);
       var tS=hovering?46:idle, tF=hovering?0.03:0.012;
@@ -290,4 +301,33 @@ setExpertise(0);
     }
     requestAnimationFrame(loop);
   })();
+})();
+
+// Frame-rate watchdog: if this browser/GPU struggles, drop SVG filters and blur,
+// keep the transform motion (float, wobble, parallax) which stays smooth everywhere.
+(function(){
+  var samples=[], last=performance.now(), done=false;
+  function tick(now){
+    if(done) return;
+    samples.push(now-last); last=now;
+    if(samples.length>=90){
+      done=true;
+      var avg=samples.slice(10).reduce(function(a,b){return a+b;},0)/(samples.length-10);
+      if(avg>34){ document.body.classList.add('lite'); window.__liteMode=true; }
+      return;
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  if('PerformanceObserver' in window){
+    var longs=0;
+    try{
+      var po=new PerformanceObserver(function(list){
+        list.getEntries().forEach(function(e){ if(e.duration>80) longs++; });
+        if(longs>=3){ document.body.classList.add('lite'); window.__liteMode=true; po.disconnect(); }
+      });
+      po.observe({entryTypes:['longtask']});
+      setTimeout(function(){ po.disconnect(); },8000);
+    }catch(e){}
+  }
 })();
