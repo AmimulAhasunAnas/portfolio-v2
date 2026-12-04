@@ -184,8 +184,9 @@ setExpertise(0);
   function bind(el, max){
     var art = el.querySelector("img, svg.art") || el;
     art.style.filter="url(#liquid-filter)";
-    el.addEventListener("mouseenter",function(){ targetScale=max; targetFreq=0.022; kick(); });
-    el.addEventListener("mouseleave",function(){ targetScale=1; targetFreq=0.009; kick(); });
+    art.style.transition="scale .45s cubic-bezier(.22,1,.36,1)";
+    el.addEventListener("mouseenter",function(){ targetScale=max; targetFreq=0.022; art.style.scale="1.025"; kick(); });
+    el.addEventListener("mouseleave",function(){ targetScale=1; targetFreq=0.009; art.style.scale="1"; kick(); });
   }
   document.querySelectorAll("[data-liquid]").forEach(function(el){ bind(el, parseInt(el.getAttribute("data-liquid"),10)); });
   var hero=document.getElementById("hero-liquid");
@@ -240,4 +241,27 @@ setExpertise(0);
     clock.textContent=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Dhaka",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(new Date());
   }
   tick(); setInterval(tick,1000);
+})();
+
+// Hero portrait parallax: pointer drift + scroll lag, after entrance settles.
+(function(){
+  var hero=document.querySelector('.hero'); var port=document.querySelector('.hero-portrait');
+  if(!hero||!port) return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var tx=0,ty=0,cx=0,cy=0,ready=false;
+  setTimeout(function(){ ready=true; },1700);
+  hero.addEventListener('pointermove',function(e){
+    var r=hero.getBoundingClientRect();
+    tx=((e.clientX-r.left)/r.width-0.5)*-16;
+    ty=((e.clientY-r.top)/r.height-0.5)*-8;
+  });
+  hero.addEventListener('pointerleave',function(){ tx=0; ty=0; });
+  (function loop(){
+    cx+=(tx-cx)*0.06; cy+=(ty-cy)*0.06;
+    if(ready){
+      var sy=Math.min(window.scrollY,window.innerHeight)*0.10;
+      port.style.transform='translate(calc(-50% + '+cx.toFixed(2)+'px), '+(sy+cy).toFixed(2)+'px)';
+    }
+    requestAnimationFrame(loop);
+  })();
 })();
