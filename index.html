@@ -9,7 +9,7 @@
 <meta name="description" content="Banking SOCs run on logs. I build the systems that read them — Splunk and IBM QRadar SIEM, end to end. Cyber Security Analyst in Dhaka, Bangladesh.">
 <meta name="author" content="Amimul Ahasun Anas">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'sha256-0qrjiIT3BxG0JRJ0IMkmH9lSWsBrvXeVH7USv1sQZ5E='; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://formsubmit.co; form-action https://formsubmit.co; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'sha256-vrcPV9jXG/q5KgPIbYMlPA7WdoxMACM14kqYAqGRqG8='; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://formsubmit.co; form-action https://formsubmit.co; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; upgrade-insecure-requests">
 <meta property="og:title" content="Amimul Ahasun Anas — Cyber Security Analyst">
 <meta property="og:description" content="Splunk and IBM QRadar SIEM for banking SOCs. Detection engineering, log onboarding, SOAR playbooks.">
 <meta property="og:type" content="website">
@@ -92,11 +92,11 @@ header.site-nav nav{pointer-events:auto;display:flex;align-items:center;justify-
 .hero-desc{max-width:26rem;font-size:1.0625rem;line-height:1.6;color:var(--muted);opacity:0;transform:translateY(16px)}
 @media (min-width:640px){.hero-desc{text-align:right}}
 .hero-desc.show{animation:fadeUp 520ms cubic-bezier(0.16,1,0.3,1) forwards}
-.hero-portrait::before{content:"";position:absolute;inset:-6% -30%;background:radial-gradient(ellipse 55% 62% at 50% 42%,rgba(255,59,29,.30),rgba(255,59,29,.10) 45%,transparent 70%);pointer-events:none}.hero-portrait{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:92vh;width:80vw;z-index:20;pointer-events:auto;animation:portraitRise 1.3s cubic-bezier(.22,1,.36,1) .15s both}@keyframes portraitRise{from{opacity:0;transform:translate(-50%,38px) scale(1.035)}to{opacity:1;transform:translate(-50%,0) scale(1)}}@keyframes floatY{from{translate:0 0}to{translate:0 -9px}}
+.hero-portrait::before{content:"";position:absolute;inset:-6% -30%;background:radial-gradient(ellipse 55% 62% at 50% 42%,rgba(255,59,29,.30),rgba(255,59,29,.10) 45%,transparent 70%);pointer-events:none}.hero-portrait{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:92vh;width:80vw;z-index:20;pointer-events:auto;animation:portraitRise 1.3s cubic-bezier(.22,1,.36,1) .15s both}@keyframes portraitRise{from{opacity:0;transform:translate(-50%,38px) scale(1.035)}to{opacity:1;transform:translate(-50%,0) scale(1)}}@keyframes floatY{from{translate:0 0}to{translate:0 -9px}}@keyframes wobble{from{rotate:-.28deg}to{rotate:.28deg}}
 @media (min-width:640px){.hero-portrait{width:48vw}}
 @media (min-width:1024px){.hero-portrait{width:36vw}}
 .hero-portrait .liquid{position:absolute;inset:0;overflow:hidden;pointer-events:auto}
-.hero-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;animation:floatY 7s ease-in-out 1.7s infinite alternate;will-change:translate,scale,filter}
+.hero-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;animation:floatY 7s ease-in-out 1.7s infinite alternate,wobble 9s ease-in-out 1.7s infinite alternate;will-change:translate,rotate}
 .hero-base{position:absolute;inset-inline:0;bottom:0;z-index:20;height:26vh;background:linear-gradient(to bottom,transparent,#08080a)}
 .hero-name{position:absolute;inset-inline:0;bottom:1rem;z-index:10;display:flex;flex-direction:column;align-items:center;font-family:var(--font-display);text-transform:uppercase;line-height:0.78;letter-spacing:-0.01em;color:var(--accent);font-size:9.5rem;font-weight:400}
 @media (min-width:640px){.hero-name{font-size:min(21rem,22vw)}}
@@ -227,7 +227,7 @@ footer.contact{padding-top:var(--section);padding-inline:var(--gutter)}
 .social-links a:hover::before{width:1.5rem}
 .copyright{font-size:0.8125rem;text-transform:uppercase;letter-spacing:0.18em;color:var(--muted)}
 .dhaka-clock{margin-top:1rem;font-size:0.8125rem;text-transform:uppercase;letter-spacing:0.18em;color:var(--muted);font-variant-numeric:tabular-nums}
-@media (prefers-reduced-motion:reduce){.hero-portrait,.hero-portrait img{animation:none}
+@media (prefers-reduced-motion:reduce){
   #preloader{display:none}
   .marquee-track{animation:none}
   .reveal-line>span,.fade-up,.hero-name .letter,.hero-desc,.scroll-cue,.expertise-portrait,.expertise-quote .word{opacity:1!important;transform:none!important;animation:none!important}
