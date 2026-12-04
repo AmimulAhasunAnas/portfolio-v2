@@ -18,8 +18,8 @@
     document.body.innerHTML =
       '<p style="font-family:monospace;padding:24px;color:#f9f9f9;background:#131315">' +
       "This page cannot be embedded. Open it directly: " +
-      '<a href="https://amimulahasunanas.github.io/" target="_top" rel="noreferrer" style="color:#e54b4b">' +
-      "amimulahasunanas.github.io</a></p>";
+      '<a href="' + window.self.location.href + '" target="_top" rel="noreferrer" style="color:#ff3b1d">' +
+      "amimulahasunanas.github.io/portfolio-v2</a></p>";
     document.documentElement.style.display = "";
   });
 })();
