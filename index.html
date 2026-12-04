@@ -9,7 +9,7 @@
 <meta name="description" content="Banking SOCs run on logs. I build the systems that read them — Splunk and IBM QRadar SIEM, end to end. Cyber Security Analyst in Dhaka, Bangladesh.">
 <meta name="author" content="Amimul Ahasun Anas">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'sha256-OC4NN/FS5ydc5yth7UvrC2urJVJwf8OUG0vnQWKCT1s='; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://formsubmit.co; form-action https://formsubmit.co; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'sha256-WlF6IoXEug8t1vPiW/hAnug9h9zFvX8y4dgVGHMosUE='; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://formsubmit.co; form-action https://formsubmit.co; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; upgrade-insecure-requests">
 <meta property="og:title" content="Amimul Ahasun Anas — Cyber Security Analyst">
 <meta property="og:description" content="Splunk and IBM QRadar SIEM for banking SOCs. Detection engineering, log onboarding, SOAR playbooks.">
 <meta property="og:type" content="website">
@@ -92,7 +92,7 @@ header.site-nav nav{pointer-events:auto;display:flex;align-items:center;justify-
 .hero-desc{max-width:26rem;font-size:1.0625rem;line-height:1.6;color:var(--muted);opacity:0;transform:translateY(16px)}
 @media (min-width:640px){.hero-desc{text-align:right}}
 .hero-desc.show{animation:fadeUp 520ms cubic-bezier(0.16,1,0.3,1) forwards}
-.hero-portrait::before{content:"";position:absolute;inset:-6% -30%;background:radial-gradient(ellipse 55% 62% at 50% 42%,rgba(255,59,29,.30),rgba(255,59,29,.10) 45%,transparent 70%);pointer-events:none}.hero-portrait{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:92vh;width:80vw;z-index:20;pointer-events:auto;animation:portraitRise 1.3s cubic-bezier(.22,1,.36,1) .15s both}@keyframes portraitRise{from{opacity:0;transform:translate(-50%,38px) scale(1.035)}to{opacity:1;transform:translate(-50%,0) scale(1)}}@keyframes preFailsafe{to{opacity:0;visibility:hidden}}body.lite .hero-portrait img,body.lite .card-art img,body.lite .card-art svg{filter:none!important}body.lite header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}@keyframes floatY{from{translate:0 0}to{translate:0 -9px}}@keyframes wobble{from{rotate:-.28deg}to{rotate:.28deg}}
+.hero-portrait::before{content:"";position:absolute;inset:-6% -30%;background:radial-gradient(ellipse 55% 62% at 50% 42%,rgba(255,59,29,.30),rgba(255,59,29,.10) 45%,transparent 70%);pointer-events:none}.hero-portrait{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:92vh;width:80vw;z-index:20;pointer-events:auto;animation:portraitRise 1.3s cubic-bezier(.22,1,.36,1) .15s both}@keyframes portraitRise{from{opacity:0;transform:translate(-50%,38px) scale(1.035)}to{opacity:1;transform:translate(-50%,0) scale(1)}}@keyframes preFailsafe{to{opacity:0;visibility:hidden}}body.lite .hero-portrait img,body.lite .card-art img,body.lite .card-art svg{filter:none!important}body.lite header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.cert-wall{margin-top:3rem}.cert-total{font-family:var(--font-display);font-size:1.4rem;color:var(--accent);text-transform:uppercase;letter-spacing:.04em;margin-bottom:1.6rem}.cert-group{margin-bottom:1.8rem}.cert-group-label{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:.7rem}@keyframes floatY{from{translate:0 0}to{translate:0 -9px}}@keyframes wobble{from{rotate:-.28deg}to{rotate:.28deg}}
 @media (min-width:640px){.hero-portrait{width:48vw}}
 @media (min-width:1024px){.hero-portrait{width:36vw}}
 .hero-portrait .liquid{position:absolute;inset:0;overflow:hidden;pointer-events:auto}
@@ -362,9 +362,15 @@ footer.contact{padding-top:var(--section);padding-inline:var(--gutter)}
       <div class="stat fade-up" data-reveal><dd>−40%</dd><dt>False positives after rule tuning</dt></div>
       <div class="stat fade-up" data-reveal><dd>100+</dd><dt>Servers onboarded to Splunk</dt></div>
     </dl>
-    <ul class="certs fade-up" data-reveal aria-label="Certifications">
-      <li>Splunk Core Certified Power User</li><li>ISC² Certified in Cybersecurity (CC)</li><li>Tenable Vulnerability Management</li><li>IBM Cyber Threat Management</li><li>Tenable Cloud Security Administrator</li><li>CyberOps Associate</li><li>Ethical Hacker</li><li>Network Defense</li><li>Endpoint Security</li><li>Cybersecurity Fundamentals</li>
-    </ul>
+    <div class="cert-wall fade-up" data-reveal aria-label="Certifications">
+      <p class="cert-total">41 credentials</p>
+      <div class="cert-group"><p class="cert-group-label">Splunk · 22</p><ul class="certs"><li>Splunk Core Certified Power User</li><li>Splunk Accredited Technical Selling Foundations (Partner)</li><li>Splunk Accredited Distribution Sales Engineer</li><li>Splunk Accredited Distribution Sales Specialist</li><li>Splunk Accredited Managed Service Provider</li><li>Splunk Accredited Splunk Cloud and Enterprise Developer</li><li>Splunk Accredited Sales Rep I</li><li>Splunk Accredited Sales Rep II</li><li>Splunk Accredited Security Sales Rep I</li><li>Splunk Accredited Observability Sales Rep I</li><li>Splunk Enterprise Security Knowledge Check</li><li>Introduction to Splunk SOAR</li><li>Developing SOAR Playbooks</li><li>Introduction to Splunk Infrastructure Monitoring</li><li>Elective Path — AppDynamics</li><li>Elective Path — Infrastructure Monitoring</li><li>Elective Path — ITSI</li><li>Elective Path — Synthetic Monitoring</li><li>Getting Started with Insights Suite for Splunk (IS4S)</li><li>Introducing Insights Suite for Splunk (IS4S)</li><li>Knowledge Check — Position Splunk Attack Analyzer</li><li>Knowledge Check — Sell Splunk Attack Analyzer</li></ul></div>
+      <div class="cert-group"><p class="cert-group-label">Cisco · 13</p><ul class="certs"><li>CyberOps Associate</li><li>Junior Cybersecurity Analyst Career Path</li><li>Cyber Threat Management</li><li>Ethical Hacker</li><li>Endpoint Security</li><li>Network Defense</li><li>Network Support and Security</li><li>Network Technician Career Path</li><li>Network Addressing and Basic Troubleshooting</li><li>Networking Basics</li><li>Networking Devices and Basic Configuration</li><li>Cybersecurity Essentials</li><li>Introduction to Cybersecurity</li></ul></div>
+      <div class="cert-group"><p class="cert-group-label">ISC² · 1</p><ul class="certs"><li>Certified in Cybersecurity (CC)</li></ul></div>
+      <div class="cert-group"><p class="cert-group-label">IBM · 1</p><ul class="certs"><li>Cyber Threat Management</li></ul></div>
+      <div class="cert-group"><p class="cert-group-label">Tenable · 2</p><ul class="certs"><li>Tenable Cloud Security Administrator</li><li>Vulnerability Management — SE</li></ul></div>
+      <div class="cert-group"><p class="cert-group-label">More · 2</p><ul class="certs"><li>Cyber Pro — PurpleSynapz</li><li>GenAI for Executives & Business Leaders</li></ul></div>
+    </div>
   </section>
 
   <section class="block" id="expertise">
