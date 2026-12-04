@@ -259,8 +259,27 @@ setExpertise(0);
   var form=document.getElementById("contact-form");
   var note=document.getElementById("form-note");
   var btn=document.getElementById("form-btn");
+  var fields=[
+    {el:document.getElementById("f-name"),err:document.getElementById("err-name"),check:function(v){ return v.trim().length>=2 ? "" : "Please enter your name."; }},
+    {el:document.getElementById("f-email"),err:document.getElementById("err-email"),check:function(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? "" : "That email does not look complete — check for a missing @ or domain."; }},
+    {el:document.getElementById("f-message"),err:document.getElementById("err-message"),check:function(v){ return v.trim().length>=10 ? "" : "Tell me a little more — at least a sentence about what you need."; }}
+  ];
+  function validateField(f){
+    var msg=f.check(f.el.value);
+    if(msg){ f.err.textContent=msg; f.err.hidden=false; f.el.setAttribute("aria-invalid","true"); }
+    else { f.err.textContent=""; f.err.hidden=true; f.el.removeAttribute("aria-invalid"); }
+    return !msg;
+  }
+  fields.forEach(function(f){
+    f.el.addEventListener("blur",function(){ if(f.el.value) validateField(f); });
+    f.el.addEventListener("input",function(){ if(f.el.getAttribute("aria-invalid")==="true") validateField(f); });
+  });
   form.addEventListener("submit",function(ev){
     ev.preventDefault();
+    var firstBad=null;
+    fields.forEach(function(f){ if(!validateField(f) && !firstBad) firstBad=f; });
+    if(firstBad){ note.textContent="A couple of fields need attention before this can send."; firstBad.el.focus(); return; }
+    note.textContent="";
     btn.disabled=true; btn.textContent="Sending…";
     var data=new FormData(form);
     fetch(form.action,{method:"POST",body:data,headers:{"Accept":"application/json"}})
